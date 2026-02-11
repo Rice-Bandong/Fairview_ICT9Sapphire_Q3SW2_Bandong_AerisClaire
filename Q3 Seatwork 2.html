@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Seatwork 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-purple: #764ba2;
+        }
+
+        body { 
+            background-color: #f0f2f5; 
+            color: #333; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .custom-navbar {
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+        .navbar-brand { font-weight: bold; letter-spacing: 1px; }
+        .nav-link:hover { color: #d1d1d1 !important; }
+
+        .hero-header {
+            background: var(--primary-gradient);
+            color: white; padding: 60px 20px; text-align: center;
+            border-bottom-left-radius: 50% 20px; border-bottom-right-radius: 50% 20px;
+        }
+        .product-card {
+            background: white; border-radius: 15px; padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: -50px;
+        }
+        .result-box {
+            border-left: 5px solid var(--accent-purple); background: #f8f9fa;
+            padding: 15px; margin-top: 20px; display: none;
+        }
+        .store-img {
+            width: 130px; height: 80px; object-fit: contain;
+            margin: 10px; border: 1px solid #ddd; padding: 5px; border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .store-img:hover { transform: scale(1.05); }
+        .laptop-thumb { width: 100%; border-radius: 8px; margin-bottom: 15px; }
+
+        .custom-footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 20px 0;
+            margin-top: auto; 
+            text-align: center;
+        }
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .footer-link:hover { color: #764ba2; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">PROLOCATOR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Locate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2 rounded-pill" type="search" placeholder="Search brands...">
+                    <button class="btn btn-outline-light rounded-pill" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-header">
+        <h1>Laptop Product Locator</h1>
+        <p>Your premium gateway to the perfect gaming setup!</p>
+    </header>
+
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 product-card">
+                <h3>Try checking your budget here.</h3>
+                <p>Enter your maximum budget below to see our recommended brands and discounts!</p>
+                
+                <div class="input-group mb-4">
+                    <span class="input-group-text bg-light">₱</span>
+                    <input type="number" id="budgetInput" class="form-control" placeholder="e.g. 55000">
+                    <button class="btn btn-primary" onclick="findLaptop()" style="background: var(--accent-purple); border: none;">Search Laptops</button>
+                </div>
+
+                <div id="resultArea" class="result-box">
+                    <div class="row align-items-center">
+                        <div class="col-md-5">
+                             <img id="brandImg" src="" alt="Laptop brand" class="laptop-thumb">
+                        </div>
+                        <div class="col-md-7">
+                            <h5>Recommended Brands:</h5>
+                            <ul id="results"></ul>
+                            <p><strong>You are eligible for:</strong> <span id="discountDisplay" class="text-primary fw-bold"></span></p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    <div class="text-center">
+                        <p><small class="text-muted">Visit our partner store links:</small></p>
+                        <a href="https://villman.com/" target="_blank">
+                            <img src="https://logowik.com/content/uploads/images/853_acer_logo.jpg" alt="Acer" class="store-img">
+                        </a>
+                        <a href="https://www.siliconvalley.com.ph/" target="_blank">
+                            <img src="https://logowik.com/content/uploads/images/asus9180.logowik.com.webp" alt="Asus" class="store-img">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="custom-footer">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Product Locator | Q3 ICT Seatwork #2</p>
+            <div>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+            </div>
+            <p class="mt-2" style="font-size: 0.8rem; opacity: 0.7;">Designed by [Aeris Bandong]</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+       
+        function findLaptop() {
+            // Data Types and Variables to capture user input
+            let budget = parseFloat(document.getElementById('budgetInput').value);
+            let resultList = document.getElementById('results');
+            let discountText = document.getElementById('discountDisplay');
+            let brandImg = document.getElementById('brandImg');
+            let box = document.getElementById('resultArea');
+
+            // Logical Procedure validates using comparison and logical operators
+            if (isNaN(budget) || budget <= 0) {
+                alert("Please enter a valid budget amount!");
+                return;
+            }
+
+            box.style.display = "block";
+
+            // Conditional Logic & Arithmetic Operators
+            if (budget >= 50000) {
+                brandImg.src = "https://images.unsplash.com/photo-1544006659-f0b21f04cb1d?q=80&w=400";
+                resultList.innerHTML = "<li>Acer Predator</li><li>Asus ROG</li><li>Lenovo Legion</li>";
+                
+                // Arithmetic Operator (*) used for discount calculation
+                let discount = budget * 0.05;
+                discountText.innerText = "₱" + discount.toFixed(2) + " (5% VIP Discount Applied)";
+                
+            } else if (budget >= 30000) {
+                brandImg.src = "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=400";
+                resultList.innerHTML = "<li>Acer Nitro</li><li>Asus TUF</li>";
+                discountText.innerText = "Standard Member Pricing";
+            } else {
+                brandImg.src = "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=400";
+                resultList.innerHTML = "<li>Search for entry-level models.</li>";
+                discountText.innerText = "0.00 (No current discount)";
+            }
+        }
+    </script>
+</body>
+</html>
